@@ -24,7 +24,9 @@ function loadClient() {
     },
   })
   vm.runInContext(clientSource, context)
-  assert.equal(registration?.id, 'dsh-plugin-proxy/client')
+  // DSH client-modules looks up factories by package id (row.id); a "/client"
+  // suffix leaves the roster row unregistered and breaks page sync.
+  assert.equal(registration?.id, pkg.name)
   return registration.factory((specifier) => {
     if (specifier === 'react') {
       return {

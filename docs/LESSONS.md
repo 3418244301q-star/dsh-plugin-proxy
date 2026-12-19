@@ -53,6 +53,17 @@ It verifies the composition tree only. Client-fiber activation (and every
 DSH and check the page for `did not activate` / `pending` before declaring a
 client-bearing plugin done.
 
+## 4. `__ModuleLoader__.load` must register under the package name
+
+**Incident (2026-12-20):** on DSH 0.3.0-rc.4 the page reported
+`client-modules: could not load "dsh-plugin-proxy": ... loaded without registering "dsh-plugin-proxy" via __ModuleLoader__.load`.
+`lib/client.js` registered `id: "dsh-plugin-proxy/client"`, while the host
+looks up `factories` by the roster row id — the package name (`dsh-plugin-proxy`).
+The HTTP bundle still returned 200, so an API-only smoke test missed it.
+Register with `id: "dsh-plugin-proxy"` and keep the `client-shape` assertion
+against `pkg.name`; after upgrading, actually open the proxy UI and check the
+page sync notice.
+
 ## Related environment landmine
 
 A profile-level drift of `@deepseek-ai/dsh-tools` (a nested old copy pulled in
